@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>VerifyGoods – Trust Before You Ship | Business Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Poppins', 'Segoe UI', serif;
+            background: #FDF7F0; /* Warm Cream background */
+            color: #3D2B1F; /* Dark Brown text */
+            overflow-x: hidden;
+        }
+
+        /* Slide container */
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 80px;
+            border-bottom: 1px solid rgba(211, 163, 115, 0.2);
+            position: relative;
+            scroll-snap-align: start;
+        }
+
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 4.5rem;
+            color: #D4A373; /* Soft Terracotta */
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: #D4A373;
+            margin-bottom: 2rem;
+            border-left: 5px solid #E9C46A;
+            padding-left: 25px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: #6B705C; /* Deep Olive */
+            margin-bottom: 1rem;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: #8B7355;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        /* Cards and boxes */
+        .card-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: #FFFFFF;
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(107, 112, 92, 0.1);
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(211, 163, 115, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(107, 112, 92, 0.15);
+        }
+
+        .card.featured {
+            border-top: 4px solid #E9C46A;
+            background: linear-gradient(145deg, #FFFFFF, #FEFAF5);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #D4A373;
+            margin: 20px 0;
+        }
+
+        /* Two column layout */
+        .two-columns {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        /* Comparison boxes */
+        .compare-box {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .bad {
+            border-left: 5px solid #c17a6e;
+        }
+
+        .good {
+            border-left: 5px solid #6B705C;
+        }
+
+        /* Grid for SWOT */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .swot-card {
+            background: #FFFFFF;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .swot-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .swot-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .swot-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0e6d8;
+        }
+
+        /* Table styling */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #FFFFFF;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .compare-table th, .compare-table td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #f0e6d8;
+        }
+
+        .compare-table th {
+            background: #D4A373;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .compare-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Process steps */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            background: #FFFFFF;
+            padding: 25px 15px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #D4A373;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+
+        /* Buttons and badges */
+        .badge {
+            display: inline-block;
+            background: #E9C46A;
+            color: #3D2B1F;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .offer-box {
+            background: #E9C46A;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .offer-box h3 {
+            color: #3D2B1F;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #8B7355;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 25px;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .swot-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-steps {
+                flex-direction: column;
+            }
+        }
+
+        /* Navigation dots */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .nav-dot {
+            display: block;
+            width: 10px;
+            height: 10px;
+            background: #D4A373;
+            border-radius: 50%;
+            margin: 15px 0;
+            opacity: 0.5;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-dot.active {
+            opacity: 1;
+            width: 14px;
+            height: 14px;
+            background: #E9C46A;
+        }
+
+        /* Presenter name */
+        .presenter-note {
+            position: fixed;
+            bottom: 15px;
+            left: 20px;
+            background: rgba(211, 163, 115, 0.9);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-family: monospace;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-dots" id="navDots"></div>
+    <div class="presenter-note">🎤 Presenter: Das Gupta Arpita | ⏱️ 10 min total</div>
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide" id="slide1">
+        <div style="text-align: center; max-width: 900px;">
+            <h1>VerifyGoods</h1>
+            <div class="tagline">"Trust Before You Ship"</div>
+            <p style="font-size: 1.2rem; color: #6B705C; margin-bottom: 50px;">Pre-Shipment Quality Inspection Services in China</p>
+            <div style="display: flex; justify-content: center; gap: 50px; flex-wrap: wrap; text-align: left; margin-top: 40px;">
+                <div>
+                    <p style="font-weight: bold; color: #D4A373;">👥 LEFT COLUMN</p>
+                    <p><strong>Asma Esmidi (Leader)</strong><br>CEO & Web Designer</p>
+                    <p><strong>Yassmine Ouasmine</strong><br>Operations, PPT & Finance</p>
+                </div>
+                <div>
+                    <p style="font-weight: bold; color: #D4A373;">👥 RIGHT COLUMN</p>
+                    <p><strong>Das Gupta Arpita</strong><br>Presenter & Marketing</p>
+                    <p><strong>Najat Bayane</strong><br>Sales & Partnerships</p>
+                    <p><strong>Douaa Chaaban</strong><br>Quality Control & Support</p>
+                </div>
+            </div>
+            <p class="footer" style="margin-top: 60px;">Entrepreneurship Course | 2025</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM + COST OF NOT USING US -->
+    <section class="slide" id="slide2">
+        <div style="max-width: 1200px; width: 100%;">
+            <h2>The Problem</h2>
+            <div class="card-container">
+                <div class="card"><strong>🌏 Cannot Visit Factories</strong><br>Thousands of miles away, cannot inspect in person</div>
+                <div class="card"><strong>📦 Receive Bad Products</strong><br>Damaged, incorrect, or counterfeit goods</div>
+                <div class="card"><strong>💰 Lose Thousands</strong><br>$5,000 - $50,000 per failed shipment</div>
+            </div>
+            <div style="background: #f5ede4; border-radius: 20px; padding: 20px; text-align: center; margin: 20px 0;">
+                <strong>📊 Average Loss Per Failed Shipment: $15,000</strong>
+            </div>
+            <div class="two-columns">
+                <div class="compare-box bad">
+                    <h3 style="color: #c17a6e;">❌ WITHOUT VERIFYGOODS</h3>
+                    <p>Pay $5,000 to seller → Receive damaged goods → Fight for refund (3-6 months) → <strong>Lose $5,000</strong></p>
+                </div>
+                <div class="compare-box good">
+                    <h3 style="color: #6B705C;">✅ WITH VERIFYGOODS</h3>
+                    <p>Pay $120 for inspection FIRST → Find damage before payment → Reject shipment → <strong>Lose ONLY $120</strong></p>
+                </div>
+            </div>
+            <div style="background: #E9C46A; border-radius: 15px; padding: 15px; text-align: center; margin-top: 20px;">
+                💰 SAVINGS: $4,880 per bad shipment avoided
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 3: SOLUTION + WHY US -->
+    <section class="slide" id="slide3">
+        <div style="max-width: 1200px; width: 100%;">
+            <h2>Our Solution – Inspect Before You Pay</h2>
+            <div class="process-steps">
+                <div class="step"><div class="step-number">1</div><strong>Request</strong><br>Submit online</div>
+                <div class="step"><div class="step-number">2</div><strong>Visit</strong><br>Inspector goes to factory</div>
+                <div class="step"><div class="step-number">3</div><strong>Inspect</strong><br>Quality, quantity, packaging</div>
+                <div class="step"><div class="step-number">4</div><strong>Report</strong><br>Photos+video+PDF in 24h</div>
+                <div class="step"><div class="step-number">5</div><strong>Decide</strong><br>Pay only if PASS</div>
+            </div>
+            <div style="background: #D4A373; border-radius: 20px; padding: 25px; color: white; margin-top: 30px;">
+                <h3 style="color: white; margin-bottom: 15px;">✨ WHY VERIFYGOODS?</h3>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <span class="badge" style="background: #E9C46A; color: #3D2B1F;">70% CHEAPER ($80 vs $300+)</span>
+                    <span class="badge" style="background: #E9C46A; color: #3D2B1F;">24 HOUR REPORT (not 3-5 days)</span>
+                    <span class="badge" style="background: #E9C46A; color: #3D2B1F;">NO MINIMUM ORDER</span>
+                    <span class="badge" style="background: #E9C46A; color: #3D2B1F;">NO CONTRACT, PAY PER USE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: PRICING + LIABILITY -->
+    <section class="slide" id="slide4">
+        <div style="max-width: 1200px; width: 100%;">
+            <h2>Business Model & Revenue</h2>
+            <div class="card-container">
+                <div class="card"><strong>Standard</strong><div class="price">$80</div>Quantity check + 5 photos</div>
+                <div class="card featured"><strong>Complex (Most Popular)</strong><div class="price">$120</div>Quality + Packaging + 10 photos + video + PDF</div>
+                <div class="card"><strong>Full Container</strong><div class="price">$150</div>Function testing + Same-day report</div>
+            </div>
+            <div class="two-columns">
+                <div class="compare-box" style="background: #f0f0eb;">
+                    <strong>📈 Profit Per Inspection</strong><br>
+                    Avg fee: $100 - Travel: $15 = <strong>$85 profit</strong><br>
+                    Margin: <strong>75-85%</strong>
+                </div>
+                <div class="compare-box" style="background: #f0f0eb;">
+                    <strong>⚠️ WHO PAYS FOR DAMAGE?</strong><br>
+                    • Factory defect → Seller pays<br>
+                    • Inspection mistake → VerifyGoods refunds fee<br>
+                    • Shipping damage → Buyer's insurance (~$20)<br>
+                    • <strong>VerifyGoods NEVER pays shipping damage</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: TARGET MARKET -->
+    <section class="slide" id="slide5">
+        <div style="max-width: 1200px; width: 100%; text-align: center;">
+            <h2>Target Market</h2>
+            <div class="card-container">
+                <div class="card"><strong>🛒 Alibaba Buyers</strong><br>500,000+ active</div>
+                <div class="card"><strong>📦 Amazon FBA</strong><br>2+ million sellers</div>
+                <div class="card"><strong>🏷️ Small Brands</strong><br>Growing D2C market</div>
+                <div class="card"><strong>🎯 Kickstarter</strong><br>50,000+ campaigns/year</div>
+            </div>
+            <div style="background: #f5ede4; border-radius: 20px; padding: 20px; margin-top: 30px;">
+                <strong>Global E-commerce: $5.7T</strong> | <strong>China Exports: $3.4T</strong> | <strong>Inspection Market: $12B</strong><br>
+                📈 Annual Growth Rate: 15%
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: SWOT -->
+    <section class="slide" id="slide6">
+        <div style="max-width: 1200px; width: 100%;">
+            <h2>SWOT Analysis</h2>
+            <div class="swot-grid">
+                <div class="swot-card"><h4 style="color: #6B705C;">💪 Strengths</h4><ul><li>Low startup cost ($100)</li><li>No inventory</li><li>75% profit margin</li><li>Solves real problem</li></ul></div>
+                <div class="swot-card"><h4 style="color: #c17a6e;">🔻 Weaknesses</h4><ul><li>No brand trust yet</li><li>Travel time</li><li>Small team</li></ul></div>
+                <div class="swot-card"><h4 style="color: #D4A373;">🌱 Opportunities</h4><ul><li>15% market growth</li><li>No direct competitor</li><li>Expand to 3 cities</li></ul></div>
+                <div class="swot-card"><h4 style="color: #8B7355;">⚠️ Threats</h4><ul><li>Alibaba inspection service</li><li>New competitors</li><li>Trade policies</li></ul></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: GOALS -->
+    <section class="slide" id="slide7">
+        <div style="max-width: 1200px; width: 100%; text-align: center;">
+            <h2>Business Goals</h2>
+            <div class="card-container">
+                <div class="card"><strong>🎯 Short-term (2 Months)</strong><br>5 clients | 10 inspections | $800 revenue</div>
+                <div class="card"><strong>⭐ Medium-term (6 Months)</strong><br>30 inspections/month | $3,000/month | Hire 1 inspector</div>
+                <div class="card"><strong>🏆 Long-term (1 Year)</strong><br>3 cities | 100 inspections/month | $10,000/month</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 8: ACTION PLAN -->
+    <section class="slide" id="slide8">
+        <div style="max-width: 1000px; width: 100%;">
+            <h2>4-Week Action Plan</h2>
+            <div class="compare-box" style="margin: 15px 0;"><strong>Week 1:</strong> Checklist + Research (Asma + Yassmine)</div>
+            <div class="compare-box" style="margin: 15px 0;"><strong>Week 2:</strong> Practice inspections + Website (Yassmine + Das Gupta)</div>
+            <div class="compare-box" style="margin: 15px 0;"><strong>Week 3:</strong> Report template + Social media (Das Gupta + Najat)</div>
+            <div class="compare-box" style="margin: 15px 0;"><strong>Week 4:</strong> Free inspections + Final PPT (ALL members)</div>
+        </div>
+    </section>
+
+    <!-- SLIDE 9: FINANCIALS -->
+    <section class="slide" id="slide9">
+        <div style="max-width: 1000px; width: 100%;">
+            <h2>Financial Snapshot</h2>
+            <div class="two-columns">
+                <div class="compare-box"><strong>Startup Cost:</strong><br>Tools $60 + Domain $20 + Marketing $20 = <strong>$100</strong><br>Break-even: 3-5 inspections</div>
+                <div class="compare-box"><strong>Profit Growth:</strong><br>Month 1: $425 → Month 6: $2,550 → Month 12: $8,500</div>
+            </div>
+            <div style="background: #f5ede4; border-radius: 20px; padding: 20px; margin-top: 20px; text-align: center;">
+                <strong>Margin Comparison:</strong> Restaurant 10-15% | Clothing 30-50% | <strong>VerifyGoods 75-85%</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 10: COMPETITOR COMPARISON -->
+    <section class="slide" id="slide10">
+        <div style="max-width: 1000px; width: 100%;">
+            <h2>Why Choose VerifyGoods?</h2>
+            <table class="compare-table">
+                <tr><th>Feature</th><th>Big Competitors (SGS, etc.)</th><th>VerifyGoods (Us)</th></tr>
+                <tr><td>Price</td><td>$300-$600</td><td>$80-$150</td></tr>
+                <tr><td>Report time</td><td>3-5 days</td><td>24 hours</td></tr>
+                <tr><td>Minimum order</td><td>$10,000+</td><td>No minimum</td></tr>
+                <tr><td>Contract</td><td>Yes, complex</td><td>No, pay per use</td></tr>
+                <tr><td>Best for</td><td>Large factories</td><td>Small buyers</td></tr>
+            </table>
+            <p style="text-align: center; margin-top: 25px; font-style: italic; color: #D4A373;">"We serve the small buyer that big companies ignore."</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 11: WHY THIRD PARTY -->
+    <section class="slide" id="slide11">
+        <div style="max-width: 1000px; width: 100%;">
+            <h2>Why Pay for Inspection?</h2>
+            <div class="two-columns">
+                <div class="compare-box bad"><strong>❌ Without VerifyGoods</strong><br>Pay $5,000 → Damaged goods → Fight 3-6 months → <strong>Lose $5,000</strong></div>
+                <div class="compare-box good"><strong>✅ With VerifyGoods</strong><br>Pay $120 first → Find damage before pay → Reject → <strong>Lose ONLY $120</strong></div>
+            </div>
+            <div class="offer-box" style="background: #f5ede4;">
+                <p style="font-size: 1.2rem;">💡 The $120 inspection is insurance against a $5,000 loss.</p>
+                <p style="font-style: italic;">Analogy: Home inspection costs $500 to avoid a $50,000 mistake. Same logic.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 12: LIABILITY CHART -->
+    <section class="slide" id="slide12">
+        <div style="max-width: 1000px; width: 100%;">
+            <h2>Who Takes Responsibility?</h2>
+            <table class="compare-table">
+                <tr><th>Stage</th><th>Responsible Party</th></tr>
+                <tr><td>Product quality at factory</td><td>Seller (factory)</td></tr>
+                <tr><td>Inspection accuracy</td><td>VerifyGoods (refund fee if we miss defect)</td></tr>
+                <tr><td>After buyer says PASS and pays</td><td>Buyer accepts goods</td></tr>
+                <tr><td>Damage during shipping</td><td>Shipping insurance (~$20-$50, buyer purchases)</td></tr>
+            </table>
+            <div style="background: #E9C46A; border-radius: 15px; padding: 15px; margin-top: 25px; text-align: center;">
+                ⚠️ VerifyGoods NEVER pays shipping damage. We inspect BEFORE shipping.
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 13: CONCLUSION -->
+    <section class="slide" id="slide13">
+        <div style="max-width: 900px; width: 100%; text-align: center;">
+            <h2>Ready to Launch</h2>
+            <p style="font-size: 1.3rem; margin: 30px 0;">VerifyGoods brings <strong>TRUST</strong> and <strong>TRANSPARENCY</strong> to global trade.</p>
+            <div class="offer-box" style="background: #E9C46A;">
+                <h3>🎁 First 5 clients get a FREE inspection</h3>
+                <p>No commitment required. Experience our service risk-free.</p>
+            </div>
+            <p>📧 hello@verifygoods.com | 🌐 www.verifygoods.com</p>
+            <p class="footer" style="margin-top: 50px;">Presented by: Das Gupta Arpita | Team: Asma, Yassmine, Najat, Douaa</p>
+        </div>
+    </section>
+
+    <script>
+        // Add navigation dots dynamically
+        const slides = document.querySelectorAll('.slide');
+        const navDots = document.getElementById('navDots');
+
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('nav-dot');
+            dot.addEventListener('click', () => {
+                slide.scrollIntoView({ behavior: 'smooth' });
+            });
+            navDots.appendChild(dot);
+        });
+
+        // Update active dot on scroll
+        function updateActiveDot() {
+            const scrollPosition = window.scrollY + 100;
+            const dots = document.querySelectorAll('.nav-dot');
+            slides.forEach((slide, index) => {
+                const slideTop = slide.offsetTop;
+                const slideBottom = slideTop + slide.offsetHeight;
+                if (scrollPosition >= slideTop && scrollPosition < slideBottom) {
+                    dots.forEach(dot => dot.classList.remove('active'));
+                    if (dots[index]) dots[index].classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveDot);
+        updateActiveDot();
+    </script>
+</body>
+</html>

@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VerifyGoods – Trust Before You Ship</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #1a2a3a;
+        }
+
+        /* Background image for the entire site */
+        body {
+            background-image: url('hh.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Semi-transparent overlay for better text readability */
+        .overlay {
+            background: rgba(255, 255, 255, 0.92);
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(30, 58, 95, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .logo p {
+            color: #8ba9d4;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #ffd700;
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #1e3a5f;
+            margin-bottom: 20px;
+        }
+
+        .hero .tagline {
+            font-size: 1.4rem;
+            color: #2c5a8c;
+            margin-bottom: 15px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: #4a6a8a;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 20px 10px;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #1e3a5f;
+            color: white;
+            box-shadow: 0 4px 15px rgba(30,58,95,0.3);
+        }
+
+        .btn-primary:hover {
+            background: #ffd700;
+            color: #1e3a5f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1e3a5f;
+            color: #1e3a5f;
+        }
+
+        .btn-outline:hover {
+            background: #1e3a5f;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 8%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #1e3a5f;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #ffd700;
+            margin: 15px auto 0;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: #1e3a5f;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-stats {
+            flex: 1;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            flex: 1;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1e3a5f;
+        }
+
+        .stat-label {
+            color: #6c7a8a;
+            margin-top: 10px;
+        }
+
+        /* Process Section */
+        .process-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            background: white;
+            padding: 30px 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #1e3a5f;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .process-step h4 {
+            color: #1e3a5f;
+            margin-bottom: 10px;
+        }
+
+        .process-step p {
+            color: #6c7a8a;
+            font-size: 0.9rem;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #ffd700;
+            transform: scale(1.02);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            color: #1e3a5f;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1e3a5f;
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: normal;
+            color: #8ba9d4;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .pricing-card li {
+            padding: 8px 0;
+            color: #4a6a8a;
+        }
+
+        .pricing-card li:before {
+            content: '✓';
+            color: #ffd700;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Contact Form Section */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: #1e3a5f;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: #4a6a8a;
+            margin-bottom: 30px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail .icon {
+            width: 45px;
+            height: 45px;
+            background: #f0f4f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1e3a5f;
+            box-shadow: 0 0 0 3px rgba(30,58,95,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button[type="submit"] {
+            background: #1e3a5f;
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background: #ffd700;
+            color: #1e3a5f;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1e3a5f;
+            color: white;
+            text-align: center;
+            padding: 40px 8%;
+            margin-top: 60px;
+        }
+
+        .footer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section {
+                padding: 50px 5%;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .contact-container {
+                padding: 30px;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+<div class="overlay">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1>VerifyGoods</h1>
+            <p>Trust Before You Ship</p>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#process">How It Works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Home) -->
+    <section id="home">
+        <div class="hero">
+            <h1>VerifyGoods</h1>
+            <div class="tagline">Trust Before You Ship</div>
+            <p class="subtitle">Pre-shipment quality inspection for buyers importing from China. We protect your investment.</p>
+            <div>
+                <a href="#contact" class="btn btn-primary">Request Inspection →</a>
+                <a href="#about" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Your Eyes & Hands in China</h3>
+                <p>VerifyGoods is a Nanjing-based B2B quality inspection service. We help overseas buyers verify product quality inside Chinese factories before payment and shipment.</p>
+                <p>With our local inspectors, you never have to worry about receiving damaged, counterfeit, or low-quality goods again. We send photo evidence and a Pass/Fail report within 24 hours.</p>
+                <p><strong>Our mission:</strong> Bring trust and transparency to global trade.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-card">
+                    <div class="stat-number">$1,500+</div>
+                    <div class="stat-label">Average saved per inspection</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24hrs</div>
+                    <div class="stat-label">Report delivery time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Risk reduction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="process" class="section">
+        <h2 class="section-title">How It Works</h2>
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4>Request</h4>
+                <p>Submit order details via our web form</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4>Assign</h4>
+                <p>We assign a local inspector near your factory</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4>Inspect</h4>
+                <p>Check quantity, quality, packaging & function</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h4>Report</h4>
+                <p>Photos + video + PDF report in 24 hours</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <h4>Decide</h4>
+                <p>Pay factory only if PASS verdict</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section">
+        <h2 class="section-title">Pricing Plans</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Basic</h3>
+                <div class="price">$80<span>/inspection</span></div>
+                <ul>
+                    <li>Quantity check</li>
+                    <li>5 photos</li>
+                    <li>Written summary</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline" style="margin-top:20px;">Choose Plan</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Standard</h3>
+                <div class="price">$120<span>/inspection</span></div>
+                <ul>
+                    <li>Quantity + Quality + Packaging</li>
+                    <li>10 photos + video</li>
+                    <li>PDF report</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary" style="margin-top:20px;">Most Popular</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Premium</h3>
+                <div class="price">$150<span>/inspection</span></div>
+                <ul>
+                    <li>All Standard features</li>
+                    <li>Function testing</li>
+                    <li>Same-day report</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline" style="margin-top:20px;">Choose Plan</a>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px; color: #6c7a8a;">* Travel beyond 30km: +$0.50/km | First inspection 50% off for new clients</p>
+    </section>
+
+    <!-- Contact Section with Email Form -->
+    <section id="contact" class="section">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <p>Ready to protect your next shipment? Request a quote or ask us anything.</p>
+                <div class="contact-detail">
+                    <div class="icon">📧</div>
+                    <div>hello@verifygoods.com</div>
+                </div>
+                <div class="contact-detail">
+                    <div class="icon">📍</div>
+                    <div>Nanjing, Jiangsu, China</div>
+                </div>
+                <div class="contact-detail">
+                    <div class="icon">💬</div>
+                    <div>WhatsApp: +86 123 4567 890</div>
+                </div>
+                <p style="margin-top: 30px; font-style: italic;">"First 5 clients get a free inspection!"</p>
+            </div>
+            <div class="contact-form">
+                <form action="https://formsubmit.co/hello@verifygoods.com" method="POST">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_subject" value="New Inspection Request from VerifyGoods Website">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="company" placeholder="Company Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="product" placeholder="Product Type" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="quantity" placeholder="Quantity">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="factory_city" placeholder="Factory City (e.g., Wuxi, Guangzhou, Shenzhen)">
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Additional details or questions..."></textarea>
+                    </div>
+                    <button type="submit">Send Request →</button>
+                </form>
+                <p style="font-size: 0.8rem; color: #8ba9d4; margin-top: 15px;">We'll respond within 12 hours.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 VerifyGoods. All rights reserved. | NANJING, China</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">
+            <a href="#home">Home</a> | <a href="#about">About</a> | <a href="#process">How It Works</a> | <a href="#pricing">Pricing</a> | <a href="#contact">Contact</a>
+        </p>
+    </footer>
+</div>
+</body>
+</html>
